@@ -1,13 +1,12 @@
 # work-pages · 업무 페이지
 
-업무용 웹페이지 모음입니다. 첫 화면(`public/index.html`)은 `public/pages.json`에 등록된 페이지를 카드로 보여 줍니다.
+업무용 웹페이지 모음입니다. 첫 화면(`public/index.html`)은 허브 폴더의 `pages.json`(`public/h-…/pages.json`, 폴더 이름은 짐작 못 하게 무작위이며 문서에 적지 않음)에 등록된 페이지를 카드로 보여 줍니다.
 새 페이지를 추가하는 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
 
 ```
 work-pages/
 ├─ public/                 ← 웹에 공개되는 폴더 (GitHub Pages가 이 폴더만 올림)
-│  ├─ index.html           ← 업무 인덱스
-│  ├─ pages.json           ← 페이지 목록
+│  ├─ h-…/                 ← 업무 허브(무작위 폴더 이름, 주소를 아는 사람만 접속)
 │  └─ insanjeong/index.html← 인산정진로상담부 앱
 ├─ supabase/               ← 웹에 공개되지 않음
 │  ├─ functions/ai/        ← 인산정 AI 함수
@@ -53,4 +52,4 @@ Pages 소스는 `gh-pages` 브랜치입니다. 배포는 CLAUDE.md의 배포 명
 2. 계정 비밀번호는 관리자가 정하지 않습니다. 교사가 앱 "계정" 메뉴에서 일회용 코드를 발급하고, 학생이 "비밀번호 만들기"에서 직접 만듭니다. (`provision.mjs`는 계정 생성용 옛 방식)
 3. `public/insanjeong/index.html` 위쪽 `CONFIG`에 Project URL과 **공개 키(anon/publishable)** 입력
 4. 커밋·푸시 → `https://<사이트>/insanjeong/` 에서 확인
-5. 운영을 시작하면 `public/pages.json`의 `status`를 `운영 중`으로 바꿉니다.
+5. 운영을 시작하면 허브 폴더의 `pages.json`(`public/h-…/pages.json`, 폴더 이름은 짐작 못 하게 무작위이며 문서에 적지 않음)의 `status`를 `운영 중`으로 바꿉니다.

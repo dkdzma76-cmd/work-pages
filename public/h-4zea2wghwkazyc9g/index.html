@@ -92,7 +92,7 @@ function render(pages){
   if(!pages.length){list.innerHTML='<li class="empty">'+esc(SPACE.empty)+'</li>';return}
   list.innerHTML=pages.map(function(p){
     var live=p.status==='운영 중';
-    return '<li><a class="card" href="./'+encodeURIComponent(p.slug)+'/">'+
+    return '<li><a class="card" href="../'+encodeURIComponent(p.slug)+'/">'+
       '<span class="ic" aria-hidden="true">'+esc(p.icon||'📄')+'</span>'+
       '<span class="body"><span class="row"><span class="t">'+esc(p.title)+'</span>'+
       (p.status?'<span class="st'+(live?' live':'')+'">'+esc(p.status)+'</span>':'')+'</span>'+
