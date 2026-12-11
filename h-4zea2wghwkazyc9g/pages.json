@@ -7,5 +7,14 @@
     "status": "운영 중",
     "db": "public 스키마 (첫 앱이라 접두어 없음)",
     "added": "2026-12-04"
+  },
+  {
+    "slug": "daeijakdo-pzpanf",
+    "title": "낱말 지도로 걷는 대이작도",
+    "desc": "대이작도 관광포인트 5곳 한자어 학습지. 학생 자동 저장, 교사 진행률·채점 모아 보기.",
+    "icon": "🏝️",
+    "status": "준비 중",
+    "db": "daeijakdo_pzpanf_ 접두어",
+    "added": "2026-12-11"
   }
 ]
