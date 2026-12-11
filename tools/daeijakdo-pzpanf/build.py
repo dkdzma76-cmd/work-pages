@@ -19,7 +19,7 @@ i=s.index('</style>')
 s=s[:i]+'[hidden]{display:none!important}\nimg{max-width:100%}\n'+R('app.css')+s[i:]
 i=s.index('</style>')+len('</style>')
 head='<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="robots" content="noindex">\n'
-if mode!='demo': head+='<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>\n'
+
 s=head+s[:i]+'\n</head>\n<body>'+s[i:]+'\n</body>\n</html>\n'
 out=os.path.join(repo,'public',SLUG+('-demo' if mode=='demo' else ''))
 os.makedirs(out,exist_ok=True);open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(s);print(out,len(s))
