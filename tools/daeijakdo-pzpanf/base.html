@@ -1,0 +1,332 @@
+<title>낱말 지도로 걷는 대이작도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: 초등·중등 현장체험 학습지
+   IDEA 섬을 걸으며 채우는 현장 탐사 수첩, 정거장 다섯 곳
+   PICTURE 대이작도 그림 지도: 바다 위 섬, 풀등, 다섯 포인트 표지(누르면 이동)
+   COLOUR 흰 바탕, 깊은 바다 청록, 모래색 보조, 해당화 분홍 강조
+   TYPE Gowun Batang 제목 + Noto Sans KR 본문, 한자는 Noto Serif KR
+   LAYOUT 노트북: 바다 띠 안에 제목 왼쪽, 지도 오른쪽 / 휴대폰: 제목, 지도, 진행표 순 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a1d);--ink:light-dark(#13262a,#e7efee);--mute:light-dark(#52676b,#9fb3b4);--sea:light-dark(#0b5d6b,#0f4652);--sea2:light-dark(#1f8a96,#2a7f8a);--seaink:#f3fbfa;--sand:light-dark(#f2dca8,#6e5b33);--sandpale:light-dark(#fbf3df,#1c2a2b);--pink:light-dark(#d6336c,#ff7aa6);--line:light-dark(#d5e0e0,#2a3d40);--panel:light-dark(#f3f8f8,#132427);--ok:light-dark(#1d7a46,#5fd08f);--no:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px;margin:28px 0 10px}
+.hz{font-family:"Noto Serif KR",serif}
+.hero{background:var(--sea);color:var(--seaink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero p{max-width:34em;opacity:.92}
+.hero h1{white-space:nowrap;font-size:min(44px,2.9vw)}
+@media(max-width:900px){.hero h1{font-size:min(44px,7vw)}}
+.meta{font-size:14px;opacity:.8;margin:10px 0 18px}
+.who{display:flex;flex-wrap:wrap;gap:10px 16px;margin:18px 0}
+.who label{display:flex;gap:8px;align-items:center;font-size:15px}
+.who input{width:8.5em;background:transparent;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--seaink) 60%,transparent);color:inherit;font:inherit;padding:4px 2px}
+.map{position:relative;aspect-ratio:1090/792;width:100%;border-radius:14px;overflow:hidden}
+.map img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map .hs{position:absolute;border-radius:10px}
+.map .hs:hover,.map .hs:focus-visible{outline:3px solid var(--pink);outline-offset:2px;background:rgba(255,255,255,.12)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map a{cursor:pointer}
+.map a:hover circle.pin,.map a:focus circle.pin{fill:var(--pink)}
+.cap{font-size:13px;opacity:.75;margin-top:6px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-block:8px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.bar a{font-size:14px;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.bar a b{font-weight:500;color:var(--sea2);font-variant-numeric:tabular-nums}
+.bar .sp{flex:1}
+.btn{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--sea2);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.btn.pri{background:var(--sea);color:var(--seaink);border-color:var(--sea)}
+.btn[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.card{background:var(--panel);border-radius:12px;padding:18px 20px;margin:14px 0}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.guide .card{margin:0}
+.guide h3{margin-top:0}
+.guide ul,.guide ol{padding-left:1.2em;margin:0}
+.pt{border-top:6px solid var(--sea)}
+.pt .no{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;font:700 22px "Gowun Batang",serif;margin-right:12px;vertical-align:middle}
+.pt header{display:flex;align-items:center;margin-bottom:8px}
+.read{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+.read p{margin:0 0 10px}
+.note{border-left:4px solid var(--sand);background:var(--sandpale);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td.w{white-space:nowrap;font-weight:700}
+td.c,th.c{text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.q h4{margin:0 0 10px;font-size:17px;font-weight:700}
+.q h4 em{font-style:normal;color:var(--pink)}
+.q ol,.q ul{padding-left:1.3em;margin:6px 0}
+.q li{margin:8px 0}
+input.b,select.b{font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--sea2);background:color-mix(in srgb,var(--sand) 25%,transparent);color:var(--ink);padding:2px 6px;margin:0 2px;border-radius:4px 4px 0 0;text-align:center;max-width:100%}
+select.b{text-align:left}
+input.b.ok,select.b.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+input.b.no,select.b.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 13%,transparent)}
+textarea.b{display:block;width:100%;font:inherit;font-size:16px;min-height:64px;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.res{font-size:15px;font-weight:500}
+.res.good{color:var(--ok)}
+.ans{display:none;font-size:14px;color:var(--pink);margin-top:6px}
+.ans::before{content:"정답·예시 ";font-weight:700}
+body.teacher .ans,.q.shown .ans{display:block}
+.radio input{width:20px;height:20px;accent-color:var(--sea2);cursor:pointer}
+td.okc{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+td.noc{background:color-mix(in srgb,var(--no) 14%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chips span{border:1px dashed var(--sea2);border-radius:999px;padding:2px 12px;font-size:15px}
+.eyes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.eyes .q{margin:0}
+.eyes b{color:var(--sea2)}
+.chart{position:relative;height:300px;margin:8px 0;touch-action:manipulation}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.teach{background:var(--sandpale);border-top:6px solid var(--pink)}
+.teach[hidden]{display:none}
+.src li{margin:4px 0;font-size:15px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:16px}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--bg);border-radius:12px;padding:20px;max-width:360px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.hero .wrap,.read{grid-template-columns:minmax(0,1fr)}.guide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.eyes{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}.stack td.w{white-space:normal}.bar a{padding:5px 8px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.wave{animation:drift 9s ease-in-out infinite alternate}}
+@keyframes drift{to{transform:translateX(-14px)}}
+</style>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>낱말 지도로 걷는 대이작도</h1>
+      <div class="meta">Dec 2, 2026 · @starcandy</div>
+      <p>이 학습지는 대이작도의 관광포인트 5곳을 걸으며, 장소 설명에 나오는 한자어를 글자 단위로 풀어 읽는 연습입니다.</p>
+      <div class="who">
+        <label>이름 <input id="who-name" data-k="who-name" autocomplete="off"></label>
+        <label>모둠 <input id="who-team" data-k="who-team" autocomplete="off"></label>
+        <label>날짜 <input id="who-date" data-k="who-date" autocomplete="off"></label>
+      </div>
+    </div>
+    <div>
+      <div class="map" id="map"></div>
+      <div class="cap">지도의 장소 표지를 누르면 해당 학습으로 이동해요. 지도 출처: 인천섬에듀투어(인천광역시교육청) 대이작도 지도.</div>
+    </div>
+  </div>
+</section>
+
+<nav class="bar"><div class="wrap" id="nav"></div></nav>
+
+<main id="main"></main>
+
+<section class="band teach" id="teach" hidden><div class="wrap" id="teachIn"></div></section>
+
+<section class="band"><div class="wrap">
+  <h2>출처</h2>
+  <ul class="src" id="src"></ul>
+  <footer>입력한 내용은 이 브라우저에만 저장돼요. 다른 기기나 다른 사람에게는 보이지 않아요.</footer>
+</div></section>
+
+<div class="dlg" id="dlg" hidden><div><p>입력한 답을 모두 지울까요? 되돌릴 수 없어요.</p><div class="row"><button class="btn pri" id="dlgYes">모두 지우기</button><button class="btn" id="dlgNo">취소</button></div></div></div>
+
+<script>
+{
+/* ---------- 템플릿: [[키=정답|정답]] 채점칸, [[키~예시]] 자유칸(예시답), [[키]] 자유칸, [[키?가/나/다=정답]] 선택칸 ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tp=s=>s.replace(/\[\[([\w-]+)(?:(=|~|\?)([^\]]*))?\]\]/g,(m,k,op,v)=>{
+  if(op==='?'){const [opts,a]=v.split('=');return `<select class="b" data-k="${k}" data-a="${esc(a)}" id="${k}"><option value="">고르기</option>${opts.split('/').map(o=>`<option>${esc(o)}</option>`).join('')}</select>`}
+  const al=op==='='?v.split('|'):null, ex=op==='~'?v:'';
+  const w=Math.max(4,Math.min(16,((al?al[0]:ex)||'').length*1.3+2));
+  return `<input class="b" id="${k}" data-k="${k}" ${al?`data-a="${esc(v)}"`:''} ${ex?`data-ex="${esc(ex)}"`:''} style="width:${w}em" autocomplete="off" aria-label="빈칸">`});
+const vocab=(rows,heads=['낱말','한자와 글자 뜻','쉬운 풀이'])=>`<h3>낱말 풀이표</h3><div class="scroll"><table class="stack"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td class="w hz" data-l="${heads[0]}">${r[0]}</td><td class="hz" data-l="${heads[1]}">${r[1]}</td><td data-l="${heads[2]}">${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+const q=(id,title,body,ans)=>`<div class="q" id="${id}"><h4>${title}</h4>${tp(body)}${ans?`<div class="ans">${ans}</div>`:''}<div class="row"><button class="btn pri" data-check="${id}">확인하기</button><button class="btn" data-show="${id}">정답 보기</button><span class="res" aria-live="polite"></span></div></div>`;
+const radioTable=(id,cols,rows,lead='문장')=>`<div class="scroll"><table><thead><tr>${rows[0].length>2?'<th>번호</th>':''}<th>${lead}</th>${cols.map(c=>`<th class="c">${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>{const [no,text,a]=r.length>2?r:[null,...r];return `<tr>${no?`<td>${no}</td>`:''}<td>${text}</td>${cols.map(c=>`<td class="c radio"><input type="radio" name="${id}-${i}" value="${c}" data-k="${id}-${i}-${c}" data-r="${id}-${i}" data-ra="${esc(a)}" aria-label="${c}"></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+const eyes=(id,items)=>`<h3>다른 눈으로 보기</h3><div class="eyes">${items.map((t,i)=>`<div class="q">${t}<textarea class="b" data-k="${id}-e${i}" aria-label="내 생각"></textarea></div>`).join('')}</div>`;
+const blankRows=(id,heads,rows,n)=>`<div class="scroll"><table class="stack"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${heads.map((h,j)=>`<td data-l="${h}">${j<n?r[j]:`<input class="b" style="width:100%;text-align:left" data-k="${id}-${i}-${j}" aria-label="${h}">`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const P=[
+{no:'①',key:'p1',name:'풀등',title:'풀등: 물이 빠지면 나타나는 모래섬',
+read:`<p>풀등은 대이작도 남쪽 바다에서 썰물 때만 모습을 드러내는 모래섬입니다. 국토해양부 조사에서는 동서 3.59km, 남북 1.15km 규모이고 하루 평균 8시간 정도 볼 수 있다고 했습니다(서울신문, 2012). 모래는 한강을 따라 서해로 흘러든 육지의 모래가 해류와 물결에 쌓인 것이라는 설명이 있고(기호일보, 2026), 이 바다는 2003년 해양생태계보전지역으로 지정되었습니다(해양수산부, 2003).</p>`,
+side:`<div class="note">풀등은 썰물 때만 접근할 수 있어요. 출발 전에 물때표를 꼭 확인하고, 바다안개가 끼면 일행과 멀리 떨어지지 않아요.</div>`,
+v:[['조석(潮汐)','潮 아침 바닷물 조 + 汐 저녁 바닷물 석','달과 해의 힘으로 바닷물이 높아졌다 낮아지는 현상'],['만조(滿潮)','滿 찰 만 + 潮 바닷물 조','바닷물이 가장 높이 찬 때'],['간조(干潮)','干 마를 간 + 潮 바닷물 조','바닷물이 빠져 가장 낮아진 때'],['조차(潮差)','潮 바닷물 조 + 差 차이 차','만조와 간조 때 바다 높이의 차이. 서해안은 세계적으로 큰 편'],['사주(沙洲)','沙 모래 사 + 洲 물가의 땅 주','모래가 쌓여 생긴 모래섬 지형'],['퇴적(堆積)','堆 쌓을 퇴 + 積 쌓을 적','모래나 흙이 쌓이는 일'],['연흔(漣痕)','漣 잔물결 연 + 痕 흔적 흔','물이나 바람이 모래 위에 남긴 물결무늬'],['자철석(磁鐵石)','磁 자석 자 + 鐵 쇠 철 + 石 돌 석','자석에 붙는 쇠 성분이 든 돌'],['저서동물(底棲動物)','底 밑 저 + 棲 살 서 + 動 움직일 동 + 物 물건 물','바다 밑바닥에서 사는 동물'],['보전(保全)','保 지킬 보 + 全 온전할 전','있는 그대로 온전하게 지킴'],['침식(侵蝕)','侵 침범할 침 + 蝕 좀먹을 식','물이나 바람이 땅을 갉아 깎아 내는 일'],['유실(流失)','流 흐를 유 + 失 잃을 실','흘러서 잃어버림'],['이해관계자(利害關係者)','利 이로울 이 + 害 해로울 해 + 關係 관계 + 者 사람 자','어떤 일의 결과에 따라 이익이나 손해를 보는 사람들']],
+qs:()=>q('p1q1','확인 문제 ① 보기의 낱말을 골라 빈칸에 쓰세요.',`<div class="chips"><span>만조</span><span>간조</span><span>조차</span><span>사주</span><span>퇴적</span><span>침식</span></div><ol><li>풀등은 바닷물이 빠진 ([[p1a=간조]]) 때 나타나고, 바닷물이 가득 찬 ([[p1b=만조]]) 때 물에 잠겨요.</li><li>서해안은 ([[p1c=조차]])가 큰 편이어서, 물이 빠지면 바다의 모습이 크게 달라져요.</li><li>모래가 쌓여 만들어진 모래섬 지형을 ([[p1d=사주]])라 하고, 모래가 쌓이는 일을 ([[p1e=퇴적]])이라 해요.</li><li>해변의 모래가 물에 깎여 줄어드는 일을 ([[p1f=침식]])이라 해요.</li></ol>`,'1) 간조, 만조 2) 조차 3) 사주, 퇴적 4) 침식')
++q('p1q3','확인 문제 ②','<ol><li>숫자로 읽어요. 풀등 면적이 2008년 1.79㎢에서 2010년 1.59㎢로 달라졌어요. 줄어든 면적은 ([[p1j=0.2|0.20|.2]])㎢이고, 2008년과 비교한 비율은 약 ([[p1k=11|11.2|11.17]])%예요.</li><li>자석을 모래에 대 보고, 붙은 알갱이의 색과 양을 적어 보세요. 자철석이 섞였을 가능성이 있어요.<textarea class="b" data-k="p1h" aria-label="관찰"></textarea></li></ol>','1) 줄어든 면적 0.20㎢, 비율 약 11% (0.20÷1.79≈11.2%) 2) 현장 관찰형')
+},
+
+{no:'②',key:'p2',name:'부아산·봉수대',title:'부아산과 봉수대: 불과 연기로 소식을 전하던 산',
+read:`<p>부아산은 대이작도의 대표 산이고, 정상 높이는 자료에 따라 159m 또는 160m로 적혀 있어요. 정상 부근 구름다리는 길이 68m, 높이 7m이고, 여기서 태안반도와 사승봉도, 모래섬, 계남분교까지 볼 수 있다고 소개돼요(한국관광공사). 산 이름은 여인이 아기를 등에 업고 선 모양과 닮아서 붙였다고 해요.</p><p>이 봉수대가 옛 터인지 복원한 것인지는 아직 확인하지 못했어요. 현장 안내판이나 주민에게 물어 확인해 보세요.</p>`,
+side:`<h3 style="margin-top:0">봉수의 신호 체계(조선시대)</h3><p style="margin:0 0 8px;font-size:15px">낮에는 연기로, 밤에는 불빛으로 알렸어요. 불이 많을수록 위험한 단계예요.</p><div id="geo"></div><button class="btn" id="geoHide" aria-pressed="false" style="margin-top:8px">표 가리기</button>`,
+v:[['봉수(烽燧)','烽 횃불 봉 + 燧 연기 수','횃불과 연기로 급한 소식을 전하던 옛 통신 방법'],['거(炬)','炬 횃불 거','횃불의 수를 세는 말. 불 1개가 1거'],['통신(通信)','通 통할 통 + 信 소식 신','멀리 있는 사람끼리 소식을 주고받음'],['연변봉수(沿邊烽燧)','沿 따를 연 + 邊 가 변 + 봉수','바닷가나 국경 가까이에 세운 봉수'],['권설봉수(權設烽燧)','權 임시 권 + 設 세울 설 + 봉수','필요에 따라 따로 임시로 세운 봉수. 인천·강화 섬 해안에도 있었어요'],['상륙(上陸)','上 오를 상 + 陸 뭍 륙','배에서 뭍(땅)으로 올라옴'],['접전(接戰)','接 맞닿을 접 + 戰 싸울 전','서로 맞붙어 싸움'],['폐지(廢止)','廢 없앨 폐 + 止 그칠 지','이어 왔던 제도나 일을 그만둠'],['유적(遺跡)','遺 남길 유 + 跡 발자취 적','옛사람들이 남긴 자취나 시설'],['전망대(展望臺)','展 펼 전 + 望 바라볼 망 + 臺 높은 대','멀리 바라볼 수 있게 높이 만든 곳'],['구름다리','순우리말','계곡이나 산 위 높은 곳에 놓은 다리'],['낙조','落照 떨어질 낙 + 비출 조 / 落潮 빠질 낙 + 바닷물 조','한글은 같고 뜻은 두 가지. 落照는 해가 지는 노을, 落潮는 썰물']],
+qs:()=>q('p2q1','확인 문제 ① 아래 상황에서 불을 모두 몇 개(몇 거) 피웠을까요? 표를 가리고 떠올려 보세요.',`<div class="scroll"><table><thead><tr><th>상황</th><th>거 수</th></tr></thead><tbody><tr><td>적이 육지에 상륙했다</td><td>[[p2a=5]]거</td></tr><tr><td>아무 일도 없다</td><td>[[p2b=1]]거</td></tr><tr><td>적이 해안에 가까이 왔다</td><td>[[p2c=3]]거</td></tr><tr><td>적이 바다에 나타났다</td><td>[[p2d=2]]거</td></tr><tr><td>우리 병선과 접전했다</td><td>[[p2e=4]]거</td></tr></tbody></table></div>`,'상륙 5거, 아무 일 없음 1거, 해안에 가까이 옴 3거, 바다에 나타남 2거, 접전 4거')
++q('p2q2','확인 문제 ② 글자 뜻으로 낱말을 풀어 빈칸을 채워 보세요.',`<ol><li>봉수는 <span class="hz">烽</span>([[p2f=횃불|홰불]])과 <span class="hz">燧</span>([[p2g=연기]])를 합친 말이에요.</li><li>이 제도는 낮에는 ([[p2h=연기]])로, 밤에는 ([[p2i=불빛|불|횃불]])으로 소식을 전했어요.</li><li>'폐지'를 글자 뜻으로 풀면 '[[p2j~없애고 그침(그만둠)]]'이에요. 봉수 제도는 1895년에 봉수군을 해체하며 폐지되었어요.</li></ol>`,'1) 烽 횃불, 燧 연기 2) 낮 연기, 밤 불(불빛) 3) 없애고 그침(그만둠)')
++q('p2q3','확인 문제 ③ 같은 소리, 다른 뜻: 두 문장에서 \'낙조\'는 각각 落照와 落潮 중 어느 뜻일까요?',`<ol><li>부아산 전망대에서 낙조를 감상했다. → [[p2k?落照/落潮=落照]]</li><li>낙조가 되자 풀등이 모습을 드러냈다. → [[p2l?落照/落潮=落潮]]</li></ol>`,'1) 落照(해 질 녘 노을) 2) 落潮(썰물)')
+},
+
+{no:'③',key:'p3',name:'삼신할미 약수터',title:'삼신할미 약수터: 아기를 지켜 주는 할머니 이야기',
+read:`<p>부아산으로 오르는 입구에 여장군 장승과 아기를 안은 할머니 조형물이 있고, 이곳이 삼신할미 약수터예요(한국관광공사). 삼신은 아기를 점지하고 낳아 기르는 일을 맡은 신으로, 집안에서 모시던 가신의 하나예요(한국민족문화대백과사전). 부아산이 아기 업은 여인을 닮았다는 이야기와 비류가 이 산에 올랐다는 설화도 함께 전해요.</p>`,
+side:`<div class="note">옛 풍속도 알아 두세요. 아기가 태어나면 삼신상에 올렸던 미역과 쌀로 첫 국밥을 지어 산모에게 먹였고, 출산 뒤 3일, 7일, 14일, 21일에도 삼신상을 차렸어요(한국민족문화대백과사전).</div>`,
+v:[['삼신',"한자어로 단정하기 어려워요. '삼'을 아기를 밴 상태를 뜻하는 말로 보는 풀이가 있어요",'아기를 점지하고 낳아 기르는 일을 맡은 신'],['점지','한자 풀이는 건너뛰어요','신이 아기를 갖게 해 줌'],['민속신앙(民俗信仰)','民 백성 민 + 俗 풍속 속 + 信 믿을 신 + 仰 우러를 앙','백성의 생활 속에서 대대로 전해 온 믿음'],['가신(家神)','家 집 가 + 神 귀신 신','집안을 지켜 준다고 믿는 신'],['산육(産育)','産 낳을 산 + 育 기를 육','아기를 낳아 기름'],['산모(産母)','産 낳을 산 + 母 어미 모','아기를 낳은 어머니'],['삼신상','삼신 + 상(床 평상 상)','삼신에게 감사하며 차려 올리는 상'],['첫 국밥','순우리말','아기를 낳은 뒤 처음 먹는 미역국과 밥'],['약수(藥水)','藥 약 약 + 水 물 수','마시면 몸에 좋다고 알려진 샘물. 약수가 나오는 곳이 약수터'],['정화수(井華水)','井 우물 정 + 華 빛날 화 + 水 물 수',"새벽에 처음 길어 온 깨끗한 우물물. 안내글에는 '정한수'로도 적혀요"],['설화(說話)','說 말씀 설 + 話 이야기 화','옛날부터 전해 오는 이야기'],['조형물(造形物)','造 지을 조 + 形 모양 형 + 物 물건 물','모양을 만들어 세워 둔 물건'],['장승','순우리말','마을 입구에 세워 마을을 지킨다고 믿은 나무 기둥']],
+qs:()=>q('p3q1','확인 문제 ① 낱말과 뜻을 이어서 번호를 쓰세요.',`<p style="font-size:15px;margin:0 0 8px">㉠ 집안을 지켜 준다고 믿는 신　㉡ 옛날부터 전해 오는 이야기　㉢ 아기를 낳아 기름　㉣ 마시면 몸에 좋다는 샘물　㉤ 모양을 만들어 세워 둔 물건</p><ol><li>산육 [[p3a?㉠/㉡/㉢/㉣/㉤=㉢]]</li><li>가신 [[p3b?㉠/㉡/㉢/㉣/㉤=㉠]]</li><li>약수 [[p3c?㉠/㉡/㉢/㉣/㉤=㉣]]</li><li>설화 [[p3d?㉠/㉡/㉢/㉣/㉤=㉡]]</li><li>조형물 [[p3e?㉠/㉡/㉢/㉣/㉤=㉤]]</li></ol>`,'1-㉢, 2-㉠, 3-㉣, 4-㉡, 5-㉤')
++`<div class="q" id="p3q2"><h4>확인 문제 ② 글을 읽을 때는 '눈으로 확인되는 사실'과 '믿음이나 이야기'를 나누어야 해요. 각 문장에 알맞은 칸에 ○표 하세요.</h4>${radioTable('p3r',['눈으로 확인되는 사실','풍속 기록','믿음·이야기'],[['약수터 입구에 아기를 안은 할머니 조형물이 있다.','눈으로 확인되는 사실'],['아기가 태어나면 삼신상의 미역과 쌀로 첫 국밥을 지어 산모에게 먹였다.','풍속 기록'],['삼신이 내려준 물이라서 병을 고치고 소원을 이루어 준다.','믿음·이야기'],['부아산에는 백제를 세우려던 비류가 올랐다는 설화가 전해진다.','믿음·이야기']])}<div class="ans">첫째: 눈으로 확인되는 사실. 둘째: 풍속 기록. 셋째: 믿음·이야기. 넷째: 믿음·이야기(설화가 전해진다는 점은 확인되지만 내용 자체는 이야기)</div><div class="row"><button class="btn pri" data-check="p3q2">확인하기</button><button class="btn" data-show="p3q2">정답 보기</button><span class="res" aria-live="polite"></span></div></div>`
+},
+
+{no:'④',key:'p4',name:'오형제바위·최고령 암석',title:'오형제바위와 최고령 암석: 25억 년 된 돌 읽기',
+read:`<p>부아산에서 송이산까지 걷는 길에서는 빨간 구름다리를 건너고 오형제바위 같은 경치를 볼 수 있어요(문화일보, 옹진군 제공). 대이작도에는 한반도에서 가장 오래된 암석이 있다고 알려져 있어요(기호일보, 2026). 과학자들은 이 암석 속 지르콘 알갱이에서 약 25억 년 전의 기록을 찾아 발표했어요(Cho 외, 2008).</p>`,
+side:`<h3 style="margin-top:0">25억 년 숫자 읽는 법</h3><div id="geoTime"></div><p style="font-size:15px;margin:8px 0 0">이 암석에서는 숫자가 두 개 나왔어요. 약 25.8억 년 전은 원암(변하기 전의 돌)이 만들어진 때로, 약 25.1억 년 전은 높은 열을 받아 줄무늬 바위로 바뀐 때로 해석해요(Cho 외, 2008). 지르콘 속 우라늄이 시간이 지나 납으로 바뀌는 비율을 재면 나이를 계산할 수 있어요.</p>`,
+v:[['지질(地質)','地 땅 지 + 質 바탕 질','땅을 이루는 돌과 흙의 성질'],['암석(岩石)','岩 바위 암 + 石 돌 석','바위와 돌'],['최고령(最高齡)','最 가장 최 + 高 높을 고 + 齡 나이 령','나이가 가장 많음'],['변성암(變成岩)','變 변할 변 + 成 이룰 성 + 岩 바위 암','열과 압력을 받아 성질이 바뀌어 만들어진 바위'],['혼성암(混成岩), 미그마타이트','混 섞을 혼 + 成 이룰 성 + 岩 바위 암','열을 받아 일부가 녹았다 굳으면서 밝은 띠와 어두운 띠가 섞인 줄무늬 바위'],['지르콘','외래어(zircon)','돌 속에 든 아주 단단한 작은 알갱이. 나이를 알려 주는 열쇠'],['연대측정(年代測定)','年 해 년 + 代 시대 대 + 測 잴 측 + 定 정할 정','돌이나 유물이 만들어진 때를 재어 정함'],['육괴(陸塊)','陸 뭍 륙 + 塊 덩어리 괴','오래전부터 있어 온 땅덩어리. 한반도 중부에 넓은 것이 경기육괴'],['노두(露頭)','露 드러날 로 + 頭 머리 두','바위가 땅 위로 드러나 보이는 곳'],['풍화(風化)','風 바람 풍 + 化 될 화','바위가 바람과 비에 부서지고 변함'],['절리(節理)','節 마디 절 + 理 결 리','바위에 저절로 생긴 결, 갈라진 틈']],
+qs:()=>q('p4q1','확인 문제 ①','지구 나이를 약 46억 년으로 볼 때, 25억 년은 지구 역사의 약 ([[p4a=54|54.3]])%예요. (소수 첫째 자리에서 반올림)','25÷46≈54.3% → 약 54%')
++q('p4q2','확인 문제 ② 알맞은 말을 넣어 문장을 완성하세요.','<ol><li>원암은 약 ([[p4b=25.8]])억 년 전에 만들어졌어요.</li><li>약 ([[p4c=25.1]])억 년 전에 높은 열을 받아 ([[p4d=혼성|변성]])암이 되었어요.</li></ol>','1) 25.8 2) 25.1, 혼성(변성)')
++q('p4q3','확인 문제 ③ 낱말과 뜻을 이어서 번호를 쓰세요.',`<p style="font-size:15px;margin:0 0 8px">㉠ 바위가 바람과 비에 부서지고 변함　㉡ 바위가 땅 위로 드러난 곳　㉢ 바위에 저절로 생긴 갈라진 틈　㉣ 만들어진 때를 재어 정함　㉤ 나이가 가장 많음</p><ol><li>노두 [[p4e?㉠/㉡/㉢/㉣/㉤=㉡]]</li><li>풍화 [[p4f?㉠/㉡/㉢/㉣/㉤=㉠]]</li><li>절리 [[p4g?㉠/㉡/㉢/㉣/㉤=㉢]]</li><li>연대측정 [[p4h?㉠/㉡/㉢/㉣/㉤=㉣]]</li><li>최고령 [[p4i?㉠/㉡/㉢/㉣/㉤=㉤]]</li></ol>`,'1-㉡, 2-㉠, 3-㉢, 4-㉣, 5-㉤')
+},
+
+{no:'⑤',key:'p5',name:'해변·항구·등대',title:'해변·항구·등대: 바다로 먹고사는 마을',
+read:`<p>대이작도에는 큰풀안, 작은풀안, 목장골, 떼넘어 네 해수욕장이 있고, 고운 모래가 깔려 있으며 바다 쪽으로 경사가 완만해요(문화일보). 바다에는 소라, 굴, 꽃게, 피조개 같은 수산자원이 풍부하다고 소개되고(한국관광공사), 주민 대부분은 어업에 종사해요(경기일보). 2023년에는 대이작항 방파제 끝에 등대가 세워졌고, 약 10km 밖에서도 항구 위치를 알 수 있게 됐어요(경기일보).</p>`,
+side:`<div class="note">덤 포인트: 이야기가 된 섬. 등대 벽화에는 영화 '섬마을 선생' 장면과 해당화, 해양생물이 그려져 있어요. 벽화의 그림은 어촌계장과 주민 의견을 모아 정했어요(경기일보).</div>`,
+v:[['어업(漁業)','漁 고기 잡을 어 + 業 일 업','고기를 잡거나 기르는 일'],['어촌(漁村)','漁 고기 잡을 어 + 村 마을 촌','고기잡이로 살아가는 마을'],['어촌계(漁村契)','漁村 + 契 모임 계','어촌 주민들이 함께 일하려고 만든 모임'],['수산자원(水産資源)','水 물 수 + 産 낳을 산 + 資 재물 자 + 源 근원 원','바다나 강에서 나는 생물 자원'],['어획량(漁獲量)','漁 고기 잡을 어 + 獲 얻을 획 + 量 헤아릴 량','물고기와 조개를 잡은 양'],['조업(操業)','操 다룰 조 + 業 일 업','고기잡이 같은 일을 함. 야간 조업은 밤에 하는 일'],['방파제(防波堤)','防 막을 방 + 波 물결 파 + 堤 둑 제','파도를 막으려고 쌓은 둑'],['등대(燈臺)','燈 등불 등 + 臺 높은 대','밤바다의 배에게 길을 알려 주는 높은 불빛'],['항로표지(航路標識)','航 배 항 + 路 길 로 + 標 표할 표 + 識 알 식','배가 다니는 길을 알려 주는 표시'],['해수욕장(海水浴場)','海 바다 해 + 水 물 수 + 浴 목욕할 욕 + 場 마당 장','바닷물에서 놀고 헤엄치는 곳'],['완만(緩慢)','緩 느릴 완 + 慢 느릴 만','경사가 급하지 않고 느슨함'],['고령화(高齡化)','高 높을 고 + 齡 나이 령 + 化 될 화','나이 많은 사람의 비율이 높아짐'],['촬영지(撮影地)','撮 찍을 촬 + 影 모습 영 + 地 땅 지','영화나 드라마를 찍은 곳'],['분교(分校)','分 나눌 분 + 校 학교 교','본교와 떨어진 곳에 따로 세운 작은 학교'],['해당화(海棠花)','海 바다 해 + 棠 팥배나무 당 + 花 꽃 화','바닷가에 피는 분홍빛 꽃. 대이작도를 대표하는 꽃']],
+qs:()=>q('p5q1','확인 문제 ① 낱말을 글자로 나누어 알맞은 말을 쓰세요.',"<ol><li>어촌계는 '어촌 + 계(모임)'이므로, ([[p5a~어촌 주민들이 함께 하는 모임]])이에요.</li><li>어획량의 '획(獲)'은 '얻는다'는 뜻이므로, 어획량은 ([[p5b~물고기와 조개를 잡아 얻은 양]])이에요.</li><li>앞에서 배운 '최고령'과 '고령화'에 공통으로 들어간 한자는 ([[p5c=齡|령|高齡|고령]])이고, 뜻은 ([[p5d=나이]])이에요.</li></ol>",'1) 어촌 주민들이 함께 하는 모임 2) 물고기와 조개를 잡아 얻은 양 3) 齡, 나이')
++q('p5q2','확인 문제 ② 등대 숫자로 계산해 보세요.','<ol><li>등대가 5초마다 한 번 불빛을 비춘다면, 1분 동안 몇 번 비출까요? ([[p5e=12]])번</li><li>시속 20km로 오는 배가 항구에서 10km 떨어진 곳에서 등대 불빛을 처음 봤다면, 항구까지 약 몇 분 걸릴까요? ([[p5f=30]])분 (시속 20km는 계산을 위해 가정한 값이에요.)</li></ol>','1) 60÷5=12번 2) 10km÷20km/h=0.5시간, 즉 30분')
++`<div class="q" id="p5q3"><h4>확인 문제 ③ 표를 보고 꺾은선그래프로 그려 보세요.</h4><p style="margin:0 0 8px">자월면(자월도·승봉도·대이작도·소이작도)의 주민등록 인구예요. 아래 그래프 칸에서 연도마다 알맞은 높이를 눌러 점을 찍으면 선이 이어져요.</p><div class="scroll"><table><thead><tr><th>연도(6월 기준)</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td>인구(명)</td><td>1,343</td><td>1,356</td><td>1,334</td><td>1,313</td><td>1,285</td></tr></tbody></table></div><div class="chart" id="chart"></div><ol><li>2022년보다 2026년에 줄어든 인구는 (${tp('[[p5g=58]]')})명이고, 줄어든 비율은 약 (${tp('[[p5h=4.3|4|4.32]]')})%예요.</li><li>'고령화'라는 낱말을 넣어, 어업이 중심인 섬마을의 앞날을 걱정하는 문장을 한 줄 써 보세요.<textarea class="b" data-k="p5i" aria-label="문장"></textarea></li></ol><div class="ans">1,343−1,285=58명, 58÷1,343≈4.3%. 그래프는 점 사이 높이가 표의 값과 맞으면 정답</div><div class="row"><button class="btn pri" data-check="p5q3">확인하기</button><button class="btn" data-show="p5q3">정답 보기</button><button class="btn" id="chartClear">점 지우기</button><span class="res" aria-live="polite"></span></div></div>`
+}
+];
+
+/* ---------- 화면 만들기 ---------- */
+const intro=`<section class="band" id="guide"><div class="wrap">
+<h2>안내: 이 학습지는 이렇게 써요</h2>
+<div class="guide" style="margin-top:16px">
+<div class="card"><h3>학습 목표</h3><ul><li>한자어를 글자로 쪼개고, 글자 뜻을 합쳐 낱말 뜻을 추리해요.</li><li>풀이한 낱말로 풍경, 역사, 마을 사람들의 삶을 설명해요.</li><li>같은 장소를 과학, 역사, 사회, 환경의 눈으로 나누어 봐요.</li></ul></div>
+<div class="card"><h3>진행 방법</h3><ol><li>포인트마다 먼저 '장소 읽기'를 읽어요.</li><li>'낱말 풀이표'에서 한자어를 글자 단위로 확인해요.</li><li>'확인 문제'는 현장에서 직접 보고 써요.</li></ol></div>
+<div class="card" style="background:var(--sandpale)"><h3>현장 안전 약속</h3><ul><li>풀등은 썰물 때만 접근할 수 있어요. 출발 전에 물때표를 꼭 확인해요.</li><li>풀등에는 바다안개가 자주 껴서 길을 잃기 쉬워요. 일행과 멀리 떨어지지 않아요.</li><li>생물과 돌은 관찰만 하고, 가져가도 되는지는 인솔 교사와 현장 안내를 따라요.</li><li>구름다리와 바위 구간에서는 뛰지 않고 줄을 지어 이동해요.</li></ul></div>
+</div></div></section>
+<section class="band" id="warm" style="background:var(--panel)"><div class="wrap">
+<h2>출발 전 워밍업: 한자어는 글자로 쪼개 읽어요</h2>
+<div class="read" style="margin-top:14px"><div><p>한자어는 한자로 적을 수 있는 낱말이고, 한 글자마다 뜻이 있어서 쪼개면 뜻이 보입니다. 모르는 낱말을 만나면 아래 세 걸음으로 읽어 보세요.</p><ol><li><b>쪼개기</b>: 낱말을 글자 하나씩 나눠요.</li><li><b>뜻 붙이기</b>: 글자마다 훈(뜻)을 붙여요.</li><li><b>내 말로 잇기</b>: 뜻을 이어서 쉬운 문장으로 바꿔요.</li></ol></div>
+<div>${vocab([['어업(漁業)','漁 고기 잡을 어 + 業 일 업','고기 잡는 일'],['방파제(防波堤)','防 막을 방 + 波 물결 파 + 堤 둑 제','물결을 막는 둑']],['낱말','쪼개기와 글자 뜻','내 말로 잇기']).replace('낱말 풀이표','예시')}</div></div>
+${q('w1','연습 문제 ① 빈칸을 채워 보세요.',`<div class="scroll"><table class="stack"><thead><tr><th>낱말</th><th>쪼개기와 글자 뜻</th><th>내 말로 잇기</th></tr></thead><tbody>
+<tr><td class="w hz" data-l="낱말">등대(燈臺)</td><td class="hz" data-l="쪼개기와 글자 뜻">燈 [[w1a=등불]] 등 + 臺 [[w1b=높은|높을|돈대|대]] 대</td><td data-l="내 말로 잇기">[[w1c~등불을 켜 두는 높은 곳]]</td></tr>
+<tr><td class="w hz" data-l="낱말">어촌(漁村)</td><td class="hz" data-l="쪼개기와 글자 뜻">漁 [[w1d=고기잡을|고기 잡을]] 어 + 村 [[w1e=마을]] 촌</td><td data-l="내 말로 잇기">[[w1f~고기잡이로 살아가는 마을]]</td></tr>
+<tr><td class="w hz" data-l="낱말">해수욕장(海水浴場)</td><td class="hz" data-l="쪼개기와 글자 뜻">海 [[w1g=바다]] 해 + 水 [[w1h=물]] 수 + 浴 [[w1i=목욕할|목욕]] 욕 + 場 [[w1j=마당|장소|곳]] 장</td><td data-l="내 말로 잇기">[[w1k~바닷물에서 놀고 헤엄치는 곳]]</td></tr></tbody></table></div>`,'등대: 燈 등불 등 + 臺 높은 대 → 등불을 켜 두는 높은 곳. 어촌: 漁 고기 잡을 어 + 村 마을 촌 → 고기잡이로 살아가는 마을. 해수욕장: 海 바다 해 + 水 물 수 + 浴 목욕할 욕 + 場 마당 장 → 바닷물에서 놀고 헤엄치는 곳')}
+${q('w2','연습 문제 ② 같은 한자가 들어간 낱말을 모아 보면 한자 하나로 낱말 여러 개를 읽을 수 있어요. 아래 빈칸에 알맞은 낱말을 적어 보세요.',`<div class="scroll"><table><thead><tr><th>한자</th><th>뜻</th><th>이 한자가 들어간 낱말</th></tr></thead><tbody>
+<tr><td class="hz w">漁</td><td>고기 잡을 어</td><td>어업, 어촌, [[w2a=어촌계|어획량|어선|어부|어민|어장|어시장|어항]]</td></tr>
+<tr><td class="hz w">海</td><td>바다 해</td><td>해수욕장, 해송, [[w2b=해당화|해양생태계보전지역|해양|해변|해안|해류|해수|해산물|서해|해녀|해상]]</td></tr>
+<tr><td class="hz w">潮</td><td>밀물 조</td><td>조석, 조차, [[w2c=만조|간조|낙조|조류|조수|조업]]</td></tr></tbody></table></div><p class="note" style="margin-top:10px">힌트: 포인트 ①과 ⑤를 돌며 낱말을 만날 때마다 이 표에 더해 보세요.</p>`,"漁: 어업, 어촌, 어촌계, 어획량. 海: 해수욕장, 해당화, 해양생태계보전지역. 潮: 조석, 조차, 만조, 간조 (예시 답, 수업 중 만난 낱말이면 인정)")}
+</div></section>`;
+
+const pts=P.map(p=>`<section class="band pt" id="${p.key}"><div class="wrap">
+<header><span class="no">${p.no}</span><h2>${p.title}</h2></header>
+<div class="read"><div><h3>장소 읽기</h3>${p.read}</div><div class="card">${p.side}</div></div>
+${vocab(p.v)}${p.qs()}</div></section>`).join('');
+
+const fam=[['潮','바닷물 조'],['漁','고기 잡을 어'],['海','바다 해'],['水','물 수'],['業','일 업'],['齡','나이 령']];
+const outro=`<section class="band" id="end" style="background:var(--panel)"><div class="wrap">
+<h2>마무리: 나만의 낱말 지도를 완성해요</h2>
+<p>오늘 걸은 다섯 포인트에서 만난 낱말을 한 장의 지도로 모아 봅니다. 아래 두 활동을 순서대로 하세요.</p>
+<div class="q"><h4>활동 ① 낱말 지도 만들기</h4><p style="margin:0 0 8px">포인트마다 가장 중요하다고 생각한 낱말 3개를 고르고, 한자 풀이와 내 말 풀이를 적어요.</p>${blankRows('e1',['포인트','중요한 낱말 3개','한자 풀이','내 말로 한 줄'],P.map(p=>[p.no+' '+p.name]),1)}</div>
+<div class="q"><h4>활동 ② 안내판 글쓰기</h4><p style="margin:0 0 8px">대이작도를 처음 찾은 사람을 위한 안내 글을 다섯 문장으로 써 보세요. 오늘 배운 낱말을 4개 이상 쓰고, 어려운 낱말 뜻에는 괄호로 쉬운 풀이를 붙여요. 원인이 확정되지 않은 내용은 '주장'이라고 밝혀 쓰세요.</p><textarea class="b" data-k="e3" id="e3" style="min-height:150px" aria-label="안내 글"></textarea><div class="res" id="e3info" style="font-size:14px;color:var(--mute)"></div>
+</div>
+<div class="q"><h4>마무리 생각</h4><p style="margin:0">오늘 가장 기억에 남는 낱말과 그 까닭:</p><textarea class="b" data-k="e4" aria-label="기억에 남는 낱말"></textarea><p style="margin:0">아직도 어려운 낱말: ${tp('[[e5]]')}</p><p>모르는 한자어를 만났을 때 쓸 방법을 세 단계로 적어 보세요: ① ${tp('[[e6~쪼개기]]')} ② ${tp('[[e7~뜻 붙이기]]')} ③ ${tp('[[e8~내 말로 잇기]]')}</p></div>
+</div></section>`;
+document.getElementById('main').innerHTML=intro+pts+outro;
+
+/* 봉수 신호표 */
+const GEO=[[1,'아무 일 없음'],[2,'적이 바다에 나타남'],[3,'적이 해안에 가까이 옴'],[4,'우리 병선과 접전함'],[5,'적이 육지에 상륙함']];
+const flame=n=>Array.from({length:5},(_,i)=>`<svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1C11 6 14 9 14 14a6 6 0 0 1-12 0C2 10 5 8 8 1z" fill="${i<n?'var(--pink)':'var(--line)'}"/></svg>`).join('');
+const geoEl=document.getElementById('geo');
+geoEl.innerHTML=`<table><thead><tr><th>거 수</th><th>상황</th></tr></thead><tbody>${GEO.map(g=>`<tr><td style="white-space:nowrap">${g[0]}거<br>${flame(g[0])}</td><td>${g[1]}</td></tr>`).join('')}</tbody></table>`;
+document.getElementById('geoHide').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'표 보이기':'표 가리기';geoEl.style.filter=on?'blur(7px)':''};
+
+/* 25억 년 막대 */
+document.getElementById('geoTime').innerHTML=(()=>{const rows=[['지구의 나이',46,'var(--line)'],['원암 생성',25.8,'var(--sea2)'],['혼성암으로 변함',25.1,'var(--pink)']];return rows.map(r=>`<div style="display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0"><span>${r[0]}</span><span style="height:14px;border-radius:3px;background:${r[2]};width:${r[1]/46*100}%"></span><span style="white-space:nowrap">약 ${r[1]}억 년</span></div>`).join('')})();
+
+/* 지도: 인천섬에듀투어 대이작도 지도 원본 이미지 + 누를 수 있는 영역 */
+const HS=[['p4','오형제바위',270,48,358,152],['p2','봉수대',415,160,480,265],['p3','삼신할매',432,278,510,380],['p5','어업(항구·등대)',85,208,138,312],['p4','최고령 암석',343,412,406,536],['p1','풀등',247,600,332,738]];
+document.getElementById('map').innerHTML=`<img src="map.webp" alt="대이작도 지도: 오형제바위, 봉수대, 삼신할매, 어업, 최고령 암석, 풀등 위치 표시" width="1090" height="792">`+HS.map(h=>`<a class="hs" href="#${h[0]}" aria-label="${h[1]} 학습으로 이동" style="left:${h[2]/10.9}%;top:${h[3]/7.92}%;width:${(h[4]-h[2])/10.9}%;height:${(h[5]-h[3])/7.92}%"></a>`).join('');
+
+/* 상단 진행 표시 */
+const navEl=document.getElementById('nav');
+navEl.innerHTML=`<a href="#warm">워밍업 <b data-p="warm"></b></a>${P.map(p=>`<a href="#${p.key}">${p.no} ${p.name} <b data-p="${p.key}"></b></a>`).join('')}<a href="#end">마무리 <b data-p="end"></b></a><span class="sp"></span><button class="btn" id="teacher" aria-pressed="false">교사용</button><button class="btn" id="reset">다시 하기</button>`;
+
+/* ---------- 저장 ---------- */
+const KEY='daeijakdo-worksheet-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const all=()=>document.querySelectorAll('[data-k]');
+all().forEach(el=>{const v=S[el.dataset.k];if(v==null)return;if(el.type==='radio')el.checked=!!v;else el.value=v});
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.k)return;
+  if(el.type==='radio'){document.querySelectorAll(`input[name="${el.name}"]`).forEach(r=>{S[r.dataset.k]=r.checked})}else S[el.dataset.k]=el.value;
+  el.classList.remove('ok','no');save();progress();if(el.id==='e3')essay()});
+
+/* 진행률: 섹션별 채운 칸 수 */
+function progress(){document.querySelectorAll('[data-p]').forEach(b=>{const sec=document.getElementById(b.dataset.p);if(!sec)return;
+  const els=[...sec.querySelectorAll('[data-k]')];const names=new Set();let tot=0,done=0;
+  els.forEach(el=>{if(el.type==='radio'){if(names.has(el.name))return;names.add(el.name);tot++;if(sec.querySelector(`input[name="${el.name}"]:checked`))done++}else{tot++;if(el.value.trim())done++}});
+  b.textContent=Math.round(done/Math.max(1,tot)*100)+'%'})}
+
+/* ---------- 채점 ---------- */
+const norm=s=>String(s).replace(/[\s()（）,'"]/g,'').replace(/㎢|km2|%|명|번|분|거|cm/g,'').toLowerCase();
+function check(id,reveal){const box=document.getElementById(id);let n=0,ok=0;
+  box.querySelectorAll('[data-a]').forEach(el=>{if(!el.dataset.a)return;n++;const good=el.dataset.a.split('|').some(a=>norm(a)===norm(el.value));el.classList.remove('ok','no');if(el.value.trim()||reveal)el.classList.add(good?'ok':'no');if(good)ok++});
+  const rs=new Set();box.querySelectorAll('[data-r]').forEach(el=>rs.add(el.dataset.r));
+  rs.forEach(r=>{n++;const rad=[...box.querySelectorAll(`[data-r="${r}"]`)];const want=rad[0].dataset.ra;const pick=rad.find(x=>x.checked);rad.forEach(x=>x.parentNode.classList.remove('okc','noc'));
+    if(pick&&pick.value===want){ok++;pick.parentNode.classList.add('okc')}else if(pick){pick.parentNode.classList.add('noc')}});
+  if(id==='p5q3'){n++;if(chartOk())ok++}
+  const res=box.querySelector('.res');res.textContent=`${n}개 중 ${ok}개 맞았어요.`+(ok===n?' 모두 맞았어요!':' 빨간 칸을 다시 생각해 보세요.');res.classList.toggle('good',ok===n);
+  const ex=[...box.querySelectorAll('[data-ex]')];if(ex.length)res.textContent+=' 자유롭게 쓰는 칸은 아래 예시와 비교해 보세요.';
+  if(ex.length)box.classList.add('shown')}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-check]'),s=e.target.closest('[data-show]');
+  if(c)check(c.dataset.check);
+  if(s){const b=document.getElementById(s.dataset.show);b.classList.toggle('shown');s.textContent=b.classList.contains('shown')?'정답 숨기기':'정답 보기'}});
+
+/* 활동 ③ 낱말 세기 */
+const words=[...new Set([...P.flatMap(p=>p.v.map(r=>r[0].replace(/\(.*$/,'').split(',')[0].trim())),'어업','방파제'])];
+function essay(){const t=document.getElementById('e3').value;const used=words.filter(w=>t.includes(w));const sent=(t.match(/[.!?。]/g)||[]).length;
+  document.getElementById('e3info').textContent=t.trim()?`문장 ${sent}개 · 오늘 배운 낱말 ${used.length}개${used.length?' ('+used.join(', ')+')':''}`:'쓰기 시작하면 문장 수와 오늘 배운 낱말 수를 세어 줘요.'}
+essay();
+
+/* ---------- 인구 꺾은선그래프 ---------- */
+const YR=[2022,2023,2024,2025,2026],POP=[1343,1356,1334,1313,1285],LO=1260,HI=1370;
+const chEl=document.getElementById('chart');
+let cp=(S.chart&&S.chart.length===5)?S.chart:[null,null,null,null,null],showTrue=false;
+function chartOk(){return cp.every((v,i)=>v!=null&&Math.abs(v-POP[i])<=8)}
+function drawChart(){const W=chEl.clientWidth,H=chEl.clientHeight,m={l:52,r:16,t:16,b:34};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=i=>m.l+iw*(i+.5)/5,Y=v=>m.t+ih*(1-(v-LO)/(HI-LO));
+  let g='';for(let v=LO;v<=HI;v+=10){const major=v%20===0;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="${major?1:.5}"/>`+(major?`<text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${v.toLocaleString()}</text>`:'')}
+  YR.forEach((y,i)=>g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="13" fill="var(--mute)">${y}</text>`);
+  if(showTrue)g+=`<polyline points="${POP.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="var(--pink)" stroke-width="2" stroke-dasharray="5 4"/>`+POP.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="var(--pink)"/>`).join('');
+  const have=cp.map((v,i)=>v==null?null:[X(i),Y(v)]);let seg='';for(let i=0;i<4;i++)if(have[i]&&have[i+1])seg+=`<line x1="${have[i][0]}" y1="${have[i][1]}" x2="${have[i+1][0]}" y2="${have[i+1][1]}" stroke="var(--sea2)" stroke-width="3"/>`;
+  const dots=cp.map((v,i)=>v==null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="6" fill="var(--sea2)" stroke="var(--bg)" stroke-width="2"/><text x="${X(i)}" y="${Y(v)-12}" text-anchor="middle" font-size="13" fill="var(--ink)">${v.toLocaleString()}</text>`).join('');
+  chEl.innerHTML=`<svg role="img" aria-label="자월면 인구 꺾은선그래프 그리기 칸"><text x="${m.l}" y="12" font-size="12" fill="var(--mute)">(명)</text>${g}${seg}${dots}</svg>`;
+  chEl.firstChild.onclick=e=>{const r=chEl.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;const i=Math.max(0,Math.min(4,Math.floor((x-m.l)/iw*5)));
+    let v=LO+(1-(y-m.t)/ih)*(HI-LO);v=Math.max(LO,Math.min(HI,Math.round(v)));cp[i]=v;S.chart=cp;save();drawChart()}}
+const chRO=new ResizeObserver(drawChart);chRO.observe(chEl);
+document.getElementById('chartClear').onclick=()=>{cp=[null,null,null,null,null];S.chart=cp;save();drawChart()};
+document.querySelector('[data-show="p5q3"]').addEventListener('click',()=>{showTrue=document.getElementById('p5q3').classList.contains('shown');drawChart()});
+
+/* ---------- 교사용 ---------- */
+const MIS=[['풀등 노출 시간','국토해양부 조사는 하루 평균 8시간 정도, 일부 소개글은 3~6시간으로 다름','학습지는 국토해양부 조사를 인용. 현장에서는 물때표로 직접 계산하게 함'],['풀등 크기','국토해양부 조사 동서 3.59km·남북 1.15km, 일부 소개글은 동서 2.5km·남북 1km','출처와 조사 연도를 함께 안내'],['부아산 높이','자료에 따라 159m 또는 160m',"'약 160m'로 말하고 출처 표기"],['봉수대','옛 터인지 복원물인지, 옛 문헌에 이작도 봉수가 있는지 확인하지 못함','옹진군청 문화 담당 부서에 문의'],['오형제바위','생성 과정을 설명한 믿을 만한 자료를 찾지 못함','관찰과 추리 활동으로 운영하고 단정하지 않기'],['최고령 암석 노두','방문 가능한 노두의 정확한 위치는 확인하지 못함','사전 답사나 해설사 확인'],['낙조','한자에 따라 落照(노을)와 落潮(썰물)의 두 뜻',"대백과 '조석' 항목은 落潮를 썰물로 설명. 수업에서 동음이의어로 다룸"],['사주 표기','沙洲와 砂洲가 함께 쓰임','학교 교과서 표기에 맞춰 통일'],['정화수',"안내글에는 '정한수'로 적힌 경우가 있음",'표준국어대사전 표기 확인'],['삼신 어원',"'삼'을 포태(아기를 밴 상태)로 보는 풀이와 三神으로 보는 풀이가 함께 있음","확정된 정답으로 가르치지 않고 '풀이가 갈린다'고 소개"],['모래 유실의 원인','환경단체·어민의 주장은 있으나 인과관계는 확정되지 않음',"'사실'과 '주장'을 구분해 지도"],['자월면 인구','행정안전부 주민등록 통계를 정리한 사이트의 값이며 자월면 전체(4개 유인도) 기준','행정안전부 원자료로 교체하면 더 정확함'],['약수','음용 가능 여부는 현장 표지판에 따라야 함','현장에서 확인']];
+document.getElementById('teachIn').innerHTML=`<h2>교사용: 정답·해설과 확인 사항</h2><p>한자 풀이는 일반 한자 사전의 훈음을 기준으로 썼으니, 학생에게 배부하기 전에 표준국어대사전과 한 번 대조해 주세요. 교사용을 켜면 각 문제 아래에 정답·해설이 함께 보여요. 아래에 자료 사이의 불일치와 확인하지 못한 항목을 정리했습니다.</p>
+<h3>자료 사이의 불일치와 확인하지 못한 항목</h3><div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>내용</th><th>권장 처리</th></tr></thead><tbody>${MIS.map(r=>`<tr><td class="w" data-l="항목">${r[0]}</td><td data-l="내용">${r[1]}</td><td data-l="권장 처리">${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+const tBtn=document.getElementById('teacher'),teach=document.getElementById('teach');
+tBtn.onclick=()=>{const on=!document.body.classList.contains('teacher');document.body.classList.toggle('teacher',on);tBtn.setAttribute('aria-pressed',on);teach.hidden=!on;if(on)teach.scrollIntoView({behavior:'smooth'})};
+
+/* 출처 */
+const SRC=['한국어 한자어 정의: 국립국어원 새국어생활','풀등 규모·면적 변화: 서울신문, 대이작도 풀등 생태조사 (2012)','모래 채취·침식 주장: 서울신문, 굴업·덕적도 해역 바닷모래 채취 (2022)','해양생태계보전지역 지정: 해양수산부 보도자료 (2003)',"풀등 형성과 현장 소개: 기호일보, 영화 '섬마을 선생님' 촬영지 대이작도 (2026), 문화일보, 신비의 모래섬 풀등, 문화일보, 인천 대이작도",'조석·조차·만조·간조: 한국민족문화대백과사전, 조석','대이작도 개관: 한국민족문화대백과사전, 대이작도','봉수: 한국민족문화대백과사전, 봉수, 봉화산 봉수대(5거 신호체계), 실록위키, 봉수, 서울신문, 봉수대 (1994), 봉수 유적 사적 지정 예고 (2022)','삼신: 한국민족문화대백과사전, 삼신, 삼신상','부아산·약수터·대이작도 소개: 한국관광공사, 삼신할미약수터, 부아산 구름다리, 대이작도','최고령 암석: Cho 외, The oldest (ca. 2.51 Ga) rock in South Korea, Geosciences Journal (2008)','등대·벽화: 경기일보, 대이작도 등대 (2023), 경기일보, 등대 벽화 (2023)','자월면 인구: 행정안전부 주민등록 인구통계 정리본, 자월면 인구 증감'];
+document.getElementById('src').innerHTML=SRC.map(s=>`<li>${s}</li>`).join('');
+
+/* 다시 하기 */
+const dlg=document.getElementById('dlg');
+document.getElementById('reset').onclick=()=>{dlg.hidden=false};
+document.getElementById('dlgNo').onclick=()=>{dlg.hidden=true};
+document.getElementById('dlgYes').onclick=()=>{S={};save();all().forEach(el=>{if(el.type==='radio')el.checked=false;else el.value='';el.classList.remove('ok','no')});document.querySelectorAll('.okc,.noc').forEach(t=>t.classList.remove('okc','noc'));document.querySelectorAll('.q .res').forEach(r=>r.textContent='');cp=[null,null,null,null,null];drawChart();progress();essay();dlg.hidden=true};
+
+progress();
+}
+</script>
