@@ -216,7 +216,7 @@ function errMsg(e){
   if(/too_late/.test(m))return '내일부터 신청할 수 있어요';
   if(/invalid_slot/.test(m))return '상담이 없는 시간이에요';
   if(/not_allowed/.test(m))return '지금은 변경·취소할 수 없어요';
-  if(/Invalid login/i.test(m))return '학번 또는 비밀번호를 확인해 주세요';
+  if(/Invalid login/i.test(m))return ui.adminLogin?'아이디 또는 비밀번호를 확인해 주세요':'등록되지 않은 학번이에요. 다시 확인해 주세요';
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return '인터넷 연결을 확인해 주세요';
   if(/Password should be|weak_password/i.test(m))return '비밀번호는 8자 이상으로 해 주세요';
   if(/bad_code/.test(m))return '학번 또는 코드를 확인해 주세요';
@@ -333,13 +333,16 @@ function setupView(){
   return '<div class="login"><h1 style="font-size:1.3rem">🧭 인산정진로상담부</h1><div class="note">'+(cfg?'<b>필요한 부품을 불러오지 못했어요.</b><br>인터넷 연결을 확인하고 새로고침해 주세요.':'<b>서버 연결이 아직 안 되어 있어요.</b><br>index.html 위쪽의 <code>CONFIG</code> 두 줄(SUPABASE_URL, SUPABASE_ANON_KEY)을 채운 뒤 다시 올려 주세요. 자세한 순서는 SETUP.md를 보세요.')+'</div></div>';
 }
 function loginView(){
-  return '<div class="login"><h1 style="font-size:1.5rem;margin:0 0 4px">🧭 인산정진로상담부</h1><p class="muted">3학년 진로 수업·상담</p>'+
-  '<label>학번 (관리자는 admin)</label><input type="text" inputmode="text" autocomplete="username" autocapitalize="none" maxlength="20" placeholder="예: 30101" data-bind="lid" value="'+esc(ui.draft.lid||'')+'">'+
+  if(ui.adminLogin)return '<div class="login"><h1 style="font-size:1.5rem;margin:0 0 4px">🧭 관리자 로그인</h1><p class="muted">인산정진로상담부</p>'+
+  '<label>아이디</label><input type="text" autocomplete="username" autocapitalize="none" maxlength="20" data-bind="lid" value="'+esc(ui.draft.lid||'admin')+'">'+
   '<label>비밀번호</label><input type="password" autocomplete="current-password" maxlength="72" data-bind="lpw" value="'+esc(ui.draft.lpw||'')+'">'+
   '<button class="btn full" style="margin-top:16px" data-act="login"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'확인 중…':'로그인')+'</button>'+
+  '<button class="btn line full" style="margin-top:8px" data-act="goStudentLogin">← 학생 로그인으로</button></div>';
+  return '<div class="login"><h1 style="font-size:1.5rem;margin:0 0 4px">🧭 인산정진로상담부</h1><p class="muted">3학년 진로 수업·상담</p>'+
+  '<label>학번</label><input type="text" inputmode="numeric" autocomplete="username" maxlength="5" placeholder="예: 30101" data-bind="lid" value="'+esc(ui.draft.lid||'')+'">'+
+  '<button class="btn full" style="margin-top:16px" data-act="login"'+(ui.busy?' disabled':'')+'>'+(ui.busy?'확인 중…':'들어가기')+'</button>'+
   '<div class="note"><b>개인정보 안내</b><br>수집 항목: 학번·이름·상담 신청 내용·제출 과제. 이용 목적: 진로 상담 예약과 수업 과제 관리. 상담 내용과 제출물은 본인과 담당 교사만 볼 수 있습니다.</div>'+
-  '<div class="card" style="margin-top:14px"><b>처음 사용하나요? 비밀번호를 잊었나요?</b><div class="muted">선생님께 받은 <b>일회용 코드</b>로 비밀번호를 직접 만들어요.</div>'+
-  '<button class="btn line full" style="margin-top:8px" data-act="goClaim">비밀번호 만들기</button></div></div>';
+  '<p style="text-align:center;margin-top:18px"><a href="#" data-act="goAdminLogin" class="muted">관리자 로그인</a></p></div>';
 }
 function claimView(){
   var d=ui.draft;
@@ -372,21 +375,22 @@ function accountsView(){
 
 /* ---------- 관리자 (버전·교사 계정) — 관리자에게만 보임 ---------- */
 var VERSION='1.3.0-demo';
+function stuPw(sid){return 'isj-'+sid+'-student'}   // v1.3.0: 학생은 학번만으로 로그인 (사용자 결정)
 function isA(){return S.me&&S.me.role==='admin'}
 function defPw(){try{return sessionStorage.getItem('insan-defpw')==='1'}catch(e){return false}}
 function adminShell(body){
-  var tabs=[['astu','👥','학생 관리'],['aver','🛠','버전 기록'],['aacct','🔑','계정']];
+  var tabs=[['aver','🛠','버전 기록'],['aacct','🔑','계정']];
   return '<header><h1>🧭 인산정진로상담부 · 관리자</h1><small>admin · v'+VERSION+'</small>'+
    '<button class="ib" data-act="fs" data-a="-1" aria-label="글자 작게">가−</button><button class="ib" data-act="fs" data-a="1" aria-label="글자 크게">가+</button>'+
    '<button class="ib" data-act="pwForm">비밀번호</button><button class="ib" data-act="logout">나가기</button></header>'+
    '<main>'+(defPw()?'<div class="card" style="border-color:var(--bad);background:#FDECEA"><b>⚠️ 기본 비밀번호 0000을 쓰고 있어요.</b><div class="muted">누구나 짐작할 수 있어요. 위쪽 "비밀번호" 버튼으로 바꿔 주세요.</div></div>':'')+body+'</main>'+
-   '<nav class="tabs" style="grid-template-columns:repeat(3,1fr)">'+tabs.map(function(t){return '<button class="'+(ui.tab===t[0]?'on':'')+'" data-act="tab" data-a="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')+'</nav>';
+   '<nav class="tabs" style="grid-template-columns:repeat(2,1fr)">'+tabs.map(function(t){return '<button class="'+(ui.tab===t[0]?'on':'')+'" data-act="tab" data-a="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')+'</nav>';
 }
 function adminAcctView(){
   var t=(S.accts||[]).filter(function(a){return a.role==='teacher'});
   var h='<h2>🔑 계정</h2><div class="card"><div class="row"><b>admin</b> 관리자<span class="sp"></span><span class="badge">사용 중</span></div><button class="btn sm line" style="margin-top:8px" data-act="pwForm">관리자 비밀번호 바꾸기</button></div>';
   h+='<h3>교사 계정</h3>';
-  h+=t.length?t.map(function(a){return '<div class="card"><div class="row"><b>'+esc(a.sid)+'</b> '+esc(a.name)+'<span class="sp"></span>'+stBadge(a.state)+'</div><button class="btn sm line" style="margin-top:6px" data-act="tIssue" data-a="'+esc(a.sid)+'">코드 발급(비밀번호 초기화)</button></div>'}).join(''):
+  h+=t.length?t.map(function(a){return '<div class="card"><div class="row"><b>'+esc(a.sid)+'</b> '+esc(a.name)+'<span class="sp"></span>'+stBadge(a.state)+'</div></div>'}).join(''):
     '<div class="card muted">교사 계정이 없어요. (teacher 삭제됨 — 교사 페이지는 나중에 교사 계정을 만들 때를 위해 보관 중)</div>';
   return h;
 }
@@ -404,7 +408,7 @@ function shell(body){
   var tabs=[['home','🏠','홈'],['consult','💬','진로상담'],['lesson','📚','진로수업'],['assign','✏️','학습과제'],['class','👥','우리반']];
   return '<header><h1>🧭 인산정진로상담부</h1><small>'+(isT()?'교사':esc(who(S.me)))+'</small>'+
    '<button class="ib" data-act="fs" data-a="-1" aria-label="글자 작게">가−</button><button class="ib" data-act="fs" data-a="1" aria-label="글자 크게">가+</button>'+
-   '<button class="ib" data-act="hc">대비</button>'+(isT()?'<button class="ib" data-act="tab" data-a="accounts">계정</button>':'')+(S.me.isAdmin?'<button class="ib" data-act="tab" data-a="admin">관리</button>':'')+'<button class="ib" data-act="pwForm">내정보</button><button class="ib" data-act="logout">나가기</button></header>'+
+   '<button class="ib" data-act="hc">대비</button>'+(S.me.isAdmin?'<button class="ib" data-act="tab" data-a="admin">관리</button>':'')+'<button class="ib" data-act="pwForm">내정보</button><button class="ib" data-act="logout">나가기</button></header>'+
    '<main>'+body+'</main><nav class="tabs">'+tabs.map(function(t){return '<button class="'+(ui.tab===t[0]?'on':'')+'" data-act="tab" data-a="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')+'</nav>';
 }
 function homeView(){
@@ -856,9 +860,9 @@ function modalView(){
   }else if(m.type==='pw'){
     title='내 정보';
     body='<div class="card"><b>'+esc(who(S.me))+'</b><div class="muted">'+(isT()?'교사':isA()?'관리자':'3학년 '+esc(S.me.cls||'')+'반')+'</div></div>'+
-      '<label>새 비밀번호 (8자 이상)</label><input type="password" autocomplete="new-password" maxlength="72" data-bind="pw1" value="'+esc(ui.draft.pw1||'')+'">'+
+      (isA()?'<label>새 비밀번호 (8자 이상)</label><input type="password" autocomplete="new-password" maxlength="72" data-bind="pw1" value="'+esc(ui.draft.pw1||'')+'">'+
       '<label>새 비밀번호 확인</label><input type="password" autocomplete="new-password" maxlength="72" data-bind="pw2" value="'+esc(ui.draft.pw2||'')+'">'+
-      '<button class="btn full" style="margin-top:12px" data-act="pwSave">비밀번호 바꾸기</button>';
+      '<button class="btn full" style="margin-top:12px" data-act="pwSave">비밀번호 바꾸기</button>':'<div class="note">학번만으로 로그인해요. 비밀번호는 없어요.</div>');
   }
   return '<div class="modal" data-act="closeBg"><div class="sheet"><div class="top"><h2>'+esc(title)+'</h2><button class="ib noprint" data-act="closeM">닫기</button></div>'+body+'</div></div>';
 }
@@ -872,8 +876,8 @@ function render(){
   if(!sb){app.innerHTML=setupView();return}
   if(!S.me){app.innerHTML=ui.lview==='claim'?claimView():loginView();return}
   if(isA()){
-    if(['astu','aver','aacct'].indexOf(ui.tab)<0)ui.tab='astu';
-    app.innerHTML=adminShell({astu:accountsView,aver:adminView,aacct:adminAcctView}[ui.tab]())+modalView();
+    if(['aver','aacct'].indexOf(ui.tab)<0)ui.tab='aver';
+    app.innerHTML=adminShell({aver:adminView,aacct:adminAcctView}[ui.tab]())+modalView();
     window.scrollTo(0,sy);return;
   }
   if((ui.tab==='accounts'&&!isT())||(ui.tab==='admin'&&!S.me.isAdmin)||['astu','aver','aacct'].indexOf(ui.tab)>=0)ui.tab='home';
@@ -910,7 +914,8 @@ async function boot(){
 var ACT={
   login:async function(){
     var d=ui.draft,id=(d.lid||'').trim().toLowerCase(),pw=d.lpw||'';
-    if(!id||!pw){toast('학번과 비밀번호를 입력해 주세요');return}
+    if(!ui.adminLogin){if(!/^3[0-9]{4}$/.test(id)){toast('학번 5자리를 입력해 주세요 (예: 30101)');return}pw=stuPw(id)}
+    else if(!id||!pw){toast('아이디와 비밀번호를 입력해 주세요');return}
     ui.busy=true;render();
     var ok=await run(async function(){var r=await sb.auth.signInWithPassword({email:id+MAIL,password:pw});if(r.error)throw r.error});
     ui.busy=false;
@@ -920,7 +925,7 @@ var ACT={
   logout:async function(){
     stopPoll();await sb.auth.signOut();
     S.me=null;S.bookings=[];S.subs=[];S.posts=[];S.gallery=[];S.notes=[];S.errors=[];S.students=[];S.taken=[];S.accts=[];S.versions=[];
-    ui.draft={};ui.modal=null;ui.chat={};ui.tab='home';ui.asub='list';ui.csub2='notice';ui.quiz=null;ui.pstu=null;
+    ui.draft={};ui.modal=null;ui.chat={};ui.tab='home';ui.adminLogin=false;ui.asub='list';ui.csub2='notice';ui.quiz=null;ui.pstu=null;
     ui.w={text:'',issues:null,acc:{},stage:0,busy:false,from:null,orig:''};
     render();
   },
@@ -1080,6 +1085,7 @@ var ACT={
   noticeDel:async function(a){await run(async function(){ck(await sb.from('notices').delete().eq('id',a))});await reload()},
   pwForm:function(){ui.draft={};openModal({type:'pw'})},
   pwSave:async function(){
+    if(!isA())return;
     var d=ui.draft;
     if((d.pw1||'').length<8){toast('비밀번호는 8자 이상으로 해 주세요');return}
     if(d.pw1!==d.pw2){toast('두 비밀번호가 달라요');return}
@@ -1209,6 +1215,8 @@ var ACT={
     if(ok){applyPeriods(v);ui.modal=null;ui.draft={}}
     await reload();
   },
+  goAdminLogin:function(){ui.adminLogin=true;ui.draft={lid:'admin'};render()},
+  goStudentLogin:function(){ui.adminLogin=false;ui.draft={};render()},
   goClaim:function(){ui.lview='claim';ui.draft={cid:(ui.draft.lid||'').trim()};render()},
   goLogin:function(){ui.lview='login';ui.draft={};render()},
   claim:async function(){
@@ -1290,7 +1298,7 @@ var D={
   bookings:[{id:'b1',student_id:'demo-s',topic:'진학',mode:'대면',content:'수시 원서 쓰는 순서가 궁금해요.',date:day(2),p:3,status:'확정',proposal_date:null,proposal_p:null,todo:'',profile:{sid:'30101',name:'김서연',cls:1}},
             {id:'b2',student_id:'demo-s',topic:'진로',mode:'온라인',content:'디자이너가 되려면 무엇을 준비해야 할까요?',date:day(6),p:5,status:'신청',proposal_date:null,proposal_p:null,todo:'',profile:{sid:'30101',name:'김서연',cls:1}}],
   submissions:[],closed_slots:[],app_settings:[],gallery_posts:[],portfolio_notes:[{id:'n1',student_id:'demo-s',kind:'검사',title:'직업흥미검사(A) 결과',summary:'예술형이 가장 높게 나왔다.',noted_on:day(-10)}],error_notes:[],booking_memos:[],profiles:[],
-  app_versions:[{version:'1.3.0',released:day(0),status:'데모 확인 중',size:'작음 (디자인만 변경)',items:['모던·미니멀 디자인: 차분한 회색 배경, 포인트 색 하나, Pretendard 글꼴','글자 크기·줄 간격·대비를 키워 읽기 쉽게','고대비 모드는 그대로 선명하게']},
+  app_versions:[{version:'1.3.0',released:day(0),status:'데모 확인 중',size:'중간 (디자인 전체 + 로그인 방식)',items:['모던·미니멀 디자인: 차분한 회색 배경, 포인트 색 하나, Pretendard 글꼴, 읽기 쉬운 글자 크기·줄 간격','학생은 학번만 입력하면 로그인 (비밀번호 없음)','일회용 코드·비밀번호 만들기 기능과 관리자 "학생 관리" 메뉴 삭제','관리자는 "관리자 로그인" 링크로 따로 로그인']},
                 {version:'1.2.0',released:'2026-12-04',status:'운영 중',size:'작음',items:['관리자 계정 admin, 관리자 화면에서 학생 관리']}]
 };
 var ACCTS=[{sid:'admin',name:'관리자',cls:null,role:'admin',state:'none'}];
@@ -1312,8 +1320,8 @@ A.setSb(sb);
 function go(who){
   document.querySelectorAll('#demobar button').forEach(function(b){b.classList.toggle('on',b.dataset.who===who)});
   A.ui.modal=null;A.ui.draft={};
-  if(who==='login'){A.S.me=null;A.ui.lview='login';A.render();return}
-  A.S.me=who==='admin'?ADMIN:ME;A.ui.tab=who==='admin'?'astu':'home';
+  if(who==='login'){A.S.me=null;A.ui.lview='login';A.ui.adminLogin=false;A.render();return}
+  A.S.me=who==='admin'?ADMIN:ME;A.ui.tab=who==='admin'?'aver':'home';
   try{if(who==='admin')sessionStorage.setItem('insan-defpw','1');else sessionStorage.removeItem('insan-defpw')}catch(e){}
   A.ACT.tab(A.ui.tab);
 }
@@ -1323,7 +1331,9 @@ document.body.insertBefore(bar,document.body.firstChild);
 var st=document.createElement('style');st.textContent='#demobar{position:sticky;top:0;z-index:40;max-width:430px;margin:0 auto;background:#FFF4C4;border-bottom:1px solid #F2D675;padding:6px 10px;font-size:.8rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap}#demobar button{border:1px solid #D9A21F;background:#fff;border-radius:999px;padding:3px 10px;font:inherit;cursor:pointer}#demobar button.on{background:#D9A21F;color:#fff}';
 document.head.appendChild(st);
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.who)});
-go('student');
+A.ACT.login=async function(){var d=A.ui.draft,id=(d.lid||'').trim().toLowerCase();if(A.ui.adminLogin){if(id==='admin'&&d.lpw==='0000'){go('admin')}else{dtoast('아이디 또는 비밀번호를 확인해 주세요')}return}if(!/^3[0-9]{4}$/.test(id)){dtoast('학번 5자리를 입력해 주세요 (예: 30101)');return}var x=ACCTS.find(function(a){return a.sid===id});if(!x){dtoast('등록되지 않은 학번이에요. 다시 확인해 주세요');return}ME=Object.assign({},ME,{sid:x.sid,name:x.name,cls:x.cls});go('student')};
+function dtoast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+go('login');
 })();
 </script>
 </body>
