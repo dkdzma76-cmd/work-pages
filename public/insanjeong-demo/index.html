@@ -5,8 +5,9 @@
 <script>window.__NOSTART=1</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#5B4BDB">
+<meta name="theme-color" content="#FFFFFF">
 <title>[데모] 인산정진로상담부 v1.3.0</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--bg:#FFF8EE;--card:#fff;--ink:#2B2A28;--sub:#6B665F;--pri:#2F7D6E;--pri2:#E7F3EF;--acc:#E8833A;--line:#EADFCF;--bad:#C4453A;--warn:#B7791F;--fs:1;}
 .hc{--bg:#fff;--card:#fff;--ink:#000;--sub:#222;--pri:#004B3F;--pri2:#e6e6e6;--acc:#8a3b00;--line:#000;--bad:#a00000;--warn:#6b4500}
@@ -86,61 +87,72 @@ a{color:var(--pri);word-break:break-all}
 .opt.right{border-color:var(--pri);background:var(--pri2)}
 .opt.wrong{border-color:var(--bad);background:#FDECEA}
 .sec{border-top:2px solid var(--line);margin-top:12px;padding-top:4px}
-/* ===== v1.3.0 컬러풀·입체 테마 (아래 블록만 지우면 예전 모양으로 돌아감) ===== */
-:root{--bg:#F5F2FF;--pri:#5B4BDB;--pri2:#ECE9FF;--acc:#FF7A59;--line:#E4E0F5;--sub:#6A6680;
-  --grad:linear-gradient(135deg,#6D5BFF 0%,#4F8DFF 55%,#2FC9C0 100%);
-  --sh1:0 1px 2px rgba(40,30,110,.07),0 6px 16px rgba(40,30,110,.09);
-  --sh2:0 2px 6px rgba(40,30,110,.10),0 16px 34px rgba(40,30,110,.16)}
-body{background:radial-gradient(900px 520px at -10% -10%,#FFE1F0 0%,transparent 60%),radial-gradient(800px 480px at 115% 5%,#D8F1FF 0%,transparent 55%),linear-gradient(180deg,#F6F3FF 0%,#FFF6EC 100%);background-attachment:fixed}
-#app{background:transparent}
-header{background:var(--grad);color:#fff;border:0;border-radius:0 0 24px 24px;box-shadow:var(--sh2);padding:16px 14px 12px}
-header h1{text-shadow:0 2px 6px rgba(20,10,80,.25)}
-header small{color:rgba(255,255,255,.88)}
-header .ib{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 8px rgba(20,10,80,.18)}
-header .ib:active{transform:translateY(1px)}
-h2{color:#2E2470}
-.card{border:0;border-radius:18px;box-shadow:var(--sh1);position:relative;overflow:hidden}
-.card.click{transition:transform .15s,box-shadow .15s;padding-left:18px}
-.card.click::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--grad)}
-main>.card.click:nth-of-type(3n+2)::before{background:linear-gradient(180deg,#FF9A5B,#FF5E8A)}
-main>.card.click:nth-of-type(3n)::before{background:linear-gradient(180deg,#38D39F,#2FA8E0)}
-.card.click:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
-.card.click:active{transform:translateY(1px);box-shadow:var(--sh1)}
-.btn{border:0;background:var(--grad);box-shadow:0 4px 0 #3D32A6,0 10px 20px rgba(91,75,219,.32);transition:transform .08s,box-shadow .08s;text-shadow:0 1px 1px rgba(0,0,0,.18)}
-.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #3D32A6,0 4px 10px rgba(91,75,219,.28)}
-.btn.line{background:#fff;color:var(--pri);border:2px solid #E3DEFF;box-shadow:0 3px 0 #D3CCF7,0 8px 16px rgba(91,75,219,.12);text-shadow:none}
-.btn.bad{background:#fff;color:var(--bad);border:2px solid #FBE0DC;box-shadow:0 3px 0 #F2C6C0;text-shadow:none}
-.chip,.stamp{border:0;box-shadow:var(--sh1)}
-.chip.on{background:var(--grad);color:#fff;box-shadow:0 3px 0 #3D32A6,0 8px 16px rgba(91,75,219,.3)}
-.stamp.on{background:linear-gradient(135deg,#FFB067,#FF6F91);color:#fff;box-shadow:0 3px 0 #D9506F}
-.badge{border:0;background:linear-gradient(135deg,#E6E1FF,#D6EEFF);color:#4334C4}
-.badge.w{background:linear-gradient(135deg,#FFF0C2,#FFDDB5);color:#9C5600}
-.badge.b{background:linear-gradient(135deg,#FFE0E0,#FFD1E6);color:#BF2D49}
-.badge.g{background:#EEEDF4;color:#6B6880}
-nav.tabs{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:0;box-shadow:0 -8px 26px rgba(40,30,110,.13);border-radius:24px 24px 0 0}
-nav.tabs button span{transition:transform .15s}
-nav.tabs button.on{background:none;color:var(--pri)}
-nav.tabs button.on span{transform:translateY(-4px) scale(1.18);filter:drop-shadow(0 5px 6px rgba(91,75,219,.4))}
-input[type=text],input[type=password],input[type=date],textarea,select{border:2px solid var(--line);box-shadow:inset 0 2px 4px rgba(40,30,110,.06)}
-input:focus,textarea:focus,select:focus{outline:0;border-color:#8E80FF;box-shadow:0 0 0 4px rgba(109,91,255,.16)}
-.login{background:rgba(255,255,255,.92);margin:28px 14px;border-radius:26px;box-shadow:var(--sh2)}
-.login h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.login .card{background:linear-gradient(135deg,#F1EEFF,#E6F7FF)}
-.modal{background:rgba(30,20,80,.42)}
-.sheet{border-radius:28px 28px 0 0;box-shadow:0 -12px 40px rgba(20,10,80,.25)}
-.note{border:0;background:linear-gradient(135deg,#FFF3D2,#FFE6EF);box-shadow:var(--sh1)}
-.cal button{border:0;box-shadow:var(--sh1)}
-.cal button.sel{background:var(--grad);color:#fff;border:0}
-.cal button.we{background:#F1EEF8}
-.chat,.txt{border:0;box-shadow:inset 0 2px 6px rgba(40,30,110,.07)}
-.msg.me{background:linear-gradient(135deg,#E6E1FF,#D9EEFF)}
-.toast{background:linear-gradient(135deg,#2C2356,#5B4BDB);box-shadow:var(--sh2)}
-/* 고대비 모드에서는 장식을 끔 */
-body.hc{background:#fff}
-.hc *{box-shadow:none!important;text-shadow:none!important;filter:none!important}
-.hc header,.hc .btn,.hc .chip.on,.hc .cal button.sel,.hc .stamp.on{background:var(--pri)!important;color:#fff}
-.hc .card.click::before{display:none}
-.hc .login h1{background:none;color:var(--ink)}
+/* ===== v1.3.0 모던 테마 — 차분한 무채색 + 포인트 색 하나, 읽기 쉬운 글자 (이 블록만 지우면 예전 모양) ===== */
+:root{--bg:#F6F7F9;--card:#FFFFFF;--ink:#16191D;--sub:#5B636E;--pri:#2F5BEA;--pri2:#EEF2FE;--acc:#2F5BEA;--line:#E6E8EC;--bad:#D23C3C;--warn:#A86008;
+  --r:14px;--sh:0 1px 2px rgba(16,24,40,.05);--sh2:0 8px 24px rgba(16,24,40,.08)}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;background:var(--bg)}
+#app{background:var(--bg)}
+header{position:sticky;top:0;z-index:6;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line);padding:14px 16px 10px;gap:6px}
+header h1{font-size:1.05rem;font-weight:700;letter-spacing:-.02em}
+header small{font-size:.8rem}
+.ib{min-height:38px;min-width:38px;padding:0 10px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:.8rem;font-weight:600;color:var(--ink);transition:background .15s,border-color .15s}
+.ib:hover{background:#F2F4F7}
+main{padding:18px 16px 100px}
+h2{font-size:1.25rem;font-weight:700;letter-spacing:-.025em;margin:6px 0 14px;color:var(--ink)}
+h3{font-size:.8rem;font-weight:700;letter-spacing:.02em;color:var(--sub);margin:22px 0 8px;text-transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;box-shadow:var(--sh)}
+.card.click{transition:border-color .15s,box-shadow .15s,transform .15s}
+.card.click:hover{border-color:#CDD3DC;box-shadow:var(--sh2)}
+.card.click:active{transform:scale(.995)}
+.card b,.card .sp+b{font-weight:650}
+.muted{color:var(--sub);font-size:.86rem}
+.btn{min-height:48px;border-radius:12px;border:1px solid var(--pri);background:var(--pri);color:#fff;font-weight:650;font-size:.98rem;letter-spacing:-.01em;box-shadow:0 1px 2px rgba(47,91,234,.25);transition:background .15s,transform .05s}
+.btn:hover:not(:disabled){background:#2550D6}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.line{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh)}
+.btn.line:hover:not(:disabled){background:#F2F4F7}
+.btn.bad{background:var(--card);color:var(--bad);border:1px solid #F1C9C9;box-shadow:none}
+.chip{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.9rem;font-weight:500;color:var(--ink);transition:background .15s,border-color .15s}
+.chip:hover:not(:disabled){border-color:#CDD3DC}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.badge{padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:600;border:0;background:var(--pri2);color:var(--pri)}
+.badge.w{background:#FFF4E0;color:var(--warn)}
+.badge.b{background:#FDECEC;color:var(--bad)}
+.badge.g{background:#F1F2F4;color:var(--sub)}
+label{font-weight:600;font-size:.88rem;color:var(--ink);margin:14px 0 6px}
+input[type=text],input[type=password],input[type=date],textarea,select{min-height:48px;border:1px solid #D9DDE3;border-radius:12px;font-size:1rem;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px rgba(47,91,234,.15)}
+nav.tabs{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line)}
+nav.tabs button{font-size:.72rem;font-weight:500;color:#8A929C;position:relative}
+nav.tabs button span{font-size:1.2rem;filter:grayscale(1);opacity:.55;transition:opacity .15s,filter .15s}
+nav.tabs button.on{background:none;color:var(--ink);font-weight:700}
+nav.tabs button.on span{filter:none;opacity:1}
+nav.tabs button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--pri)}
+.login{max-width:400px;margin:0 auto;padding:48px 20px 32px}
+.login h1{font-size:1.6rem!important;letter-spacing:-.03em}
+.login .card{box-shadow:none;background:#F9FAFB}
+.note{background:#F9FAFB;border:1px solid var(--line);border-radius:12px;color:var(--sub);font-size:.82rem;line-height:1.55}
+.note b{color:var(--ink)}
+.modal{background:rgba(16,24,40,.45)}
+.sheet{background:var(--bg);border-radius:20px 20px 0 0;padding:18px 16px 30px;box-shadow:0 -8px 30px rgba(16,24,40,.12)}
+.cal button{border:1px solid var(--line);border-radius:10px;font-weight:500}
+.cal button.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+.cal button.we{background:#F1F2F4;color:#A0A6AE}
+.cal button.today{outline:2px solid var(--pri);outline-offset:-2px}
+.cal button i{background:var(--pri)}
+.chat,.txt{border:1px solid var(--line);border-radius:12px}
+.msg.me{background:var(--pri2)}
+.msg.you{background:#F1F2F4}
+.toast{background:#16191D;border-radius:12px;font-weight:500;box-shadow:var(--sh2)}
+.stamp{border:1px solid var(--line);border-radius:999px}
+.stamp.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.tbl th{color:var(--sub);font-weight:600}
+a{color:var(--pri);text-underline-offset:2px}
+/* 고대비 모드는 예전처럼 선명하게 */
+.hc{--bg:#fff;--card:#fff;--ink:#000;--sub:#222;--pri:#0033B3;--pri2:#e6e6e6;--line:#000}
+.hc *{box-shadow:none!important}
+.hc header,.hc nav.tabs{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hc nav.tabs button span{filter:none;opacity:1}
 @media print{body *{visibility:hidden!important}.printarea,.printarea *{visibility:visible!important}.printarea{position:absolute;left:0;top:0;width:100%}.sheet{max-height:none!important;overflow:visible!important}.noprint{display:none!important}.pitem{page-break-inside:avoid;border:1px solid #999;border-radius:8px;padding:8px;margin-bottom:10px}}
 </style>
 </head>
@@ -1278,7 +1290,7 @@ var D={
   bookings:[{id:'b1',student_id:'demo-s',topic:'진학',mode:'대면',content:'수시 원서 쓰는 순서가 궁금해요.',date:day(2),p:3,status:'확정',proposal_date:null,proposal_p:null,todo:'',profile:{sid:'30101',name:'김서연',cls:1}},
             {id:'b2',student_id:'demo-s',topic:'진로',mode:'온라인',content:'디자이너가 되려면 무엇을 준비해야 할까요?',date:day(6),p:5,status:'신청',proposal_date:null,proposal_p:null,todo:'',profile:{sid:'30101',name:'김서연',cls:1}}],
   submissions:[],closed_slots:[],app_settings:[],gallery_posts:[],portfolio_notes:[{id:'n1',student_id:'demo-s',kind:'검사',title:'직업흥미검사(A) 결과',summary:'예술형이 가장 높게 나왔다.',noted_on:day(-10)}],error_notes:[],booking_memos:[],profiles:[],
-  app_versions:[{version:'1.3.0',released:day(0),status:'데모 확인 중',size:'작음 (디자인만 변경)',items:['화면 전체를 더 컬러풀하고 입체적으로 (그라데이션 머리말, 떠 있는 카드, 눌리는 버튼)','고대비 모드에서는 장식을 끄고 예전처럼 선명하게']},
+  app_versions:[{version:'1.3.0',released:day(0),status:'데모 확인 중',size:'작음 (디자인만 변경)',items:['모던·미니멀 디자인: 차분한 회색 배경, 포인트 색 하나, Pretendard 글꼴','글자 크기·줄 간격·대비를 키워 읽기 쉽게','고대비 모드는 그대로 선명하게']},
                 {version:'1.2.0',released:'2026-12-04',status:'운영 중',size:'작음',items:['관리자 계정 admin, 관리자 화면에서 학생 관리']}]
 };
 var ACCTS=[{sid:'admin',name:'관리자',cls:null,role:'admin',state:'none'}];
